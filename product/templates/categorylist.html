@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .category-list-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .list-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .list-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .list-header p {
+            color: #666;
+        }
+
+        .category-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .category-table th, 
+        .category-table td {
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .category-table th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .category-table tr:hover {
+            background-color: #f1f3f5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-edit {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-add {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .btn-view {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .category-list-container {
+                padding: 20px;
+            }
+
+            .category-table {
+                font-size: 14px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="category-list-container">
+        <div class="list-header">
+            <h2>Category List</h2>
+            <p>Manage your product categories</p>
+        </div>
+
+        <a href="{% url 'addcategory' %}" class="btn-add">+ Add New Category</a>
+
+        {% if data %}
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in data %}
+                    <tr>
+                        <td>{{ category.id }}</td>
+                        <td>{{ category.name }}</td>
+                        <td>{{ category.description|truncatechars:50 }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'updatecategory' category.id %}" class="btn btn-edit">Edit</a>
+                            <a href="{% url 'deletecategory' category.id %}" class="btn btn-delete">Delete</a>
+                            <a href="{% url 'categorydetail' category.id %}" class="btn btn-view">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                <p>No categories found. Add your first category!</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Deletion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            line-height: 1.6;
+        }
+        .delete-confirmation {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .confirm-message {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn-confirm {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+        }
+        .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="delete-confirmation">
+        <form action="" method="post">
+            {%csrf_token%}
+            <p class="confirm-message">Are you sure you want to delete '{{object}}'?</p>
+            
+            {{form}}
+            
+            <div class="form-actions">
+                <input type="submit" value="Confirm" class="btn btn-confirm">
+                <a href="{% url 'productlist' %}" class="btn btn-cancel" onclick="window.history.back()">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
